@@ -1,4 +1,8 @@
 # SER316-Fall26-PetShelter
+
+## Screen Cast Link: (I had to chop it up a lot.. I am sorry if it comes out weird at times..)
+https://www.youtube.com/watch?v=MsTD5T-lP64
+
 This is an X-day (≥7-day) simulation for a pet shelter.
 
 **Mandatory simulation behavior**
