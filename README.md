@@ -85,3 +85,41 @@ decides which of th wrappers will be a part of each animal. This means that ever
 
 ## Sequence Diagram detailing the whole idea
 ![Sequence Diagram0.jpg](Sequence%20Diagram0.jpg)
+
+## JaCoCo Screenshot
+
+![JaCoCO.png](JaCoCO.png)
+
+This figure shows that I matched the requirement(60%) and exceeded it(96%). I believe when I went back fixed all the weirdness with my first
+Astah diagram, I was able to eliminate most bugs and checking over with the first commit that was related to testing.
+
+## Changes from Deliverable A Plan
+
+- **Added MVC structure:** Controller with SimulationController which handles all the printing and the model which has all the logic really helped
+with organization of the code in general. I went ahead and took out Shelter.runDay() because it goes with the controller.
+- **The Vet sets the status to AVAILABLE:** One thing I noticed when I was working with the program was that everytime I did a healthy exam it would reject the animal.
+to fix this issue I just made it to where the Healthy exam gives that marker for our animal to be available for adoption.
+I would say this is the section where the two design pattern cross. On top of this, I added a path for Injury to Recovering to Healthy so that way our health check has something to go against.
+- **Renamed AdoptionPeople to AdoptionCoordinator:** At the time, I was just going through not thinking about obvious names so I ended up just going with coordinator.
+- **Decided to go with a pokemon theme:** Species, Pokedex ID's, Nurse Joy and Professor Oak, and a bunch of trainers. It felt more personal to me this way then just a regular animal shelter.
+
+## Most Difficult Integration Issue
+
+I was exporting the code from Astah not thinking about the labels I made with my human brain. When I exported it over to the pet shelter... I was taken a back because everything did not work.
+If you see the commit history... It's embarrassing. I kept trying to fix every small thing and following the 82 error list. It took me a while just to fix all of that. There was incorrect syntax, 
+wrong return methods, things where they shouldn't have been, it was a mess. Aside from that, in designing the project, was that handshake my patterns had to do. The decorator changed animal's status
+but nothing was being updated to the actual status so the Chain was just rejecting every animal until that is I figured out to put the veterinarian in charge of changing an animal's state to healthy and available.
+
+## What I Would Improve Next
+- The first thing I would do is make a factory probably for animals/adopters for different Pokemon including type, ID, Region, etc. I think it would be a fun way to expand upon the project.
+- Add a returned adoption outcome as well as a temperament handler for personality for the chain.
+
+## Resources and AI Assistance
+- Someone from our Slack recommended this and I really liked the clothing analogy this one used.https://refactoring.guru/design-patterns/decorator
+"Use the Decorator pattern when you need to be able to assign extra behaviors to objects at runtime without breaking the code that uses these objects.
+The Decorator lets you structure your business logic into layers, create a decorator for each layer and compose objects with various combinations of this logic at runtime.
+The client code can treat all these objects in the same way, since they all follow a common interface."
+- I pretty much used Claude for a basic rundown of our class material. In that, I wrote out a prompt detailing what I was trying to do if how my version of decorator and chain of responsibility worked together.
+I kind of already knew how they worked because I read through a bit of the GoF book on design patterns, but having a quick example refresher on sequence diagrams really helped with the goal. The way it affected
+my decision is like at the last moment I was trying to create some sort of elaborate method for every bit of the project but after talking about it with AI, I was able to realize that all I had to do was do it for the events because
+when we tie the whole thing to the seed as in the assignment document, it just stays deterministic without extra steps. That being said, I had my five starting animals and the staff fixed with only random daily events.
